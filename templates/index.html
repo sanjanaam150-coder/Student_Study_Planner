@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>StudyFlow</h2>
+        <p class="tagline">Your academic companion</p>
+
+        <nav>
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="#tasks">📚 My Tasks</a>
+            <a href="#progress">📊 Progress</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay focused.</p>
+            <p>Keep learning! ✨</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <p class="date">YOUR PERSONAL STUDY SPACE</p>
+                <h1>Welcome, Sanjana! 👋</h1>
+                <p>Plan your work. Achieve your goals.</p>
+            </div>
+
+            <div class="profile">🎓</div>
+        </header>
+
+        <section class="summary">
+            <div class="card">
+                <span>📋</span>
+                <h3>Total Tasks</h3>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="card">
+                <span>⏳</span>
+                <h3>Pending Tasks</h3>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="card">
+                <span>✅</span>
+                <h3>Completed Tasks</h3>
+                <h2 id="completedTasks">0</h2>
+            </div>
+        </section>
+
+        <section class="task-section" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Study Tasks</h2>
+                    <p>Organise your academic activities</p>
+                </div>
+
+                <button id="addTaskBtn">+ Add New Task</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="pending">Pending</button>
+                <button class="filter" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <div class="empty-message">
+                    <span>📖</span>
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first study task to get started.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="progress-section" id="progress">
+            <h2>Your Progress</h2>
+            <p>Keep going! Every completed task is a step forward.</p>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="progressText">0% Completed</p>
+        </section>
+
+    </main>
+
+</div>
+
+<div id="taskModal" class="modal">
+    <div class="modal-content">
+
+        <span id="closeModal" class="close">&times;</span>
+
+        <h2>Add New Task</h2>
+
+        <form id="taskForm">
+
+            <label>Task Name</label>
+            <input type="text" id="taskName" placeholder="Enter task name" required>
+
+            <label>Subject</label>
+            <input type="text" id="taskSubject" placeholder="Enter subject" required>
+
+            <label>Deadline</label>
+            <input type="date" id="taskDate" required>
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit">Save Task</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
