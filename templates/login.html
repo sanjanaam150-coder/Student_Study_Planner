@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Login</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #F4F0FF, #E8E3FF);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* LOGIN CARD */
+    .login-box {
+        background: #FFFFFF;
+        width: 380px;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 12px 35px rgba(70, 50, 120, 0.12);
+        border: 1px solid #E8E1F5;
+    }
+
+    h1 {
+        color: #51418C;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #85809A;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #40365F;
+    }
+
+    input {
+        width: 100%;
+        padding: 13px;
+        margin-bottom: 20px;
+        border: 1px solid #DDD6EF;
+        border-radius: 8px;
+        background: #FAF9FF;
+        color: #302A45;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #7968C9;
+        box-shadow: 0 0 0 3px rgba(121, 104, 201, 0.12);
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+        background: #6957C8;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #5141A6;
+    }
+
+    .bottom-text {
+        text-align: center;
+        margin-top: 22px;
+        color: #777;
+    }
+
+    a {
+        color: #6957C8;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .message {
+        color: #D33;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 450px) {
+        .login-box {
+            width: 90%;
+            padding: 28px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>StudyFlow 📚</h1>
+
+    <p class="subtitle">Welcome back! Login to continue.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p class="bottom-text">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register</a>
+    </p>
+
+</div>
+
+</body>
+</html>

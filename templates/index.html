@@ -5,27 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Study Planner</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <div class="user-account">
+    <span>Welcome, {{ username }}! 👋</span>
+    <a href="{{ url_for('logout') }}" class="logout-btn">
+        Logout
+    </a>
+</div>
+
 </head>
 
 <body>
 
 <div class="dashboard">
 
-    <aside class="sidebar">
-        <h2>StudyFlow</h2>
+    <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <h2>StudyFlow 🌸</h2>
         <p class="tagline">Your academic companion</p>
+    </div>
 
-        <nav>
-            <a href="#" class="active">🏠 Dashboard</a>
-            <a href="#tasks">📚 My Tasks</a>
-            <a href="#progress">📊 Progress</a>
-        </nav>
+    <nav class="sidebar-nav">
+        <a href="#dashboard" class="active">🏠 Dashboard</a>
+        <a href="#tasks">📝 My Tasks</a>
+        <a href="#progress">📊 Progress</a>
+        <a href="#analytics">📈 Analytics</a>
+        <a href="#calendar">📅 Academic Calendar</a>
+        <a href="#studyTimer">⏱️ Focus Timer</a>
+        <a href="#recommendations">🧠 Recommendations</a>
+        <a href="#goals">🎯 Study Goals</a>
+        <a href="#reports">📑 Study Reports</a>
+    </nav>
 
-        <div class="sidebar-bottom">
-            <p>Stay focused.</p>
-            <p>Keep learning! ✨</p>
-        </div>
-    </aside>
+    <div class="sidebar-bottom">
+        <p>Stay focused.</p>
+        <p>Keep learning! ✨</p>
+        <a href="{{ url_for('logout') }}" class="sidebar-logout">
+            🚪 Logout
+        </a>
+    </div>
+
+</aside>
 
     <main class="main-content">
 
@@ -36,7 +56,14 @@
                 <p>Plan your work. Achieve your goals.</p>
             </div>
 
-            <div class="profile">🎓</div>
+            <div class="header-actions">
+    <button id="themeToggle" class="theme-toggle">
+        🌙 Dark Mode
+    </button>
+
+    <div class="profile">🎓</div>
+</div>
+
         </header>
 
         <section class="summary">
@@ -75,6 +102,22 @@
                 <button class="filter" data-filter="pending">Pending</button>
                 <button class="filter" data-filter="completed">Completed</button>
             </div>
+            <div class="task-controls">
+
+    <input
+        type="text"
+        id="searchTask"
+        placeholder="🔍 Search tasks..."
+    >
+
+    <select id="sortTasks">
+        <option value="default">Sort By</option>
+        <option value="date">Deadline</option>
+        <option value="priority">Priority</option>
+        <option value="name">Task Name</option>
+    </select>
+
+</div>
 
             <div id="taskList" class="task-list">
                 <div class="empty-message">
@@ -96,8 +139,308 @@
 
             <p id="progressText">0% Completed</p>
         </section>
+<!-- Academic Analytics Dashboard -->
 
-    </main>
+<section class="analytics-section">
+
+    <h2>Academic Performance Analytics</h2>
+
+    <p>Understand your study progress and workload.</p>
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <h3>Overdue Tasks</h3>
+            <h2 id="overdueTasks">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Upcoming Deadlines</h3>
+            <h2 id="upcomingTasks">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completion Rate</h3>
+            <h2 id="completionRate">0%</h2>
+        </div>
+
+    </div>
+
+    <div class="charts-container">
+
+        <div class="chart-box">
+            <h3>Task Completion Analysis</h3>
+            <canvas id="completionChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Subject-wise Workload</h3>
+            <canvas id="subjectChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Priority Distribution</h3>
+            <canvas id="priorityChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="smart-insights">
+        <h3>Smart Study Insights</h3>
+        <p id="studyInsight">
+            Your study insights will appear here.
+        </p>
+    </div>
+
+</section>
+<!-- ACADEMIC CALENDAR -->
+
+<section class="calendar-section" id="calendar">
+
+    <div class="calendar-header">
+        <div>
+            <h2>Academic Calendar</h2>
+            <p>Manage your deadlines and study schedule.</p>
+        </div>
+
+        <div class="calendar-navigation">
+            <button id="prevMonth">❮</button>
+            <h3 id="currentMonth">December 2026</h3>
+            <button id="nextMonth">❯</button>
+        </div>
+    </div>
+
+    <div class="calendar-container">
+
+        <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <div id="calendarDays" class="calendar-days">
+        </div>
+
+    </div>
+
+    <div class="calendar-legend">
+        <span>🟢 Completed</span>
+        <span>🟣 Pending</span>
+        <span>🔴 Overdue</span>
+    </div>
+
+    <div class="selected-date-tasks">
+        <h3>Scheduled Tasks</h3>
+        <div id="selectedDateTasks">
+            Select a date to view your tasks.
+        </div>
+    </div>
+
+</section> 
+<!-- STUDY SESSION TRACKER -->
+
+<section class="study-timer-section" id="studyTimer">
+
+    <div class="timer-header">
+        <h2>Focus Study Timer ⏱️</h2>
+        <p>Track your focused study sessions.</p>
+    </div>
+
+    <div class="timer-container">
+
+        <label for="studySubject">Select Subject</label>
+
+        <select id="studySubject">
+            <option value="">Choose a subject</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="C Programming">C Programming</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <div class="timer-display" id="timerDisplay">
+            00:00:00
+        </div>
+
+        <div class="timer-buttons">
+
+            <button id="startTimer">▶ Start</button>
+
+            <button id="pauseTimer">⏸ Pause</button>
+
+            <button id="resetTimer">↻ Reset</button>
+
+            <button id="saveSession">💾 Save Session</button>
+
+        </div>
+
+        <p id="timerMessage">
+            Choose a subject and start your study session.
+        </p>
+
+    </div>
+
+    <div class="study-summary">
+
+        <div class="study-summary-card">
+            <h3>Total Study Sessions</h3>
+            <h2 id="totalSessions">0</h2>
+        </div>
+
+        <div class="study-summary-card">
+            <h3>Total Study Time</h3>
+            <h2 id="totalStudyTime">0 min</h2>
+        </div>
+
+    </div>
+
+    <div class="session-history">
+
+        <h3>Recent Study Sessions</h3>
+
+        <div id="sessionHistory">
+            No study sessions recorded yet.
+        </div>
+
+    </div>
+    <!-- WEEKLY STUDY ANALYTICS -->
+
+<div class="weekly-study-analytics">
+
+    <h2>Weekly Study Performance 📊</h2>
+    <p>Track your focused study time throughout the week.</p>
+
+    <div class="weekly-chart-box">
+        <canvas id="weeklyStudyChart"></canvas>
+    </div>
+
+    <div class="weekly-stat-cards">
+
+        <div class="weekly-stat">
+            <h3>Most Studied Subject</h3>
+            <h2 id="topStudySubject">--</h2>
+        </div>
+
+        <div class="weekly-stat">
+            <h3>Daily Average</h3>
+            <h2 id="dailyStudyAverage">0 min</h2>
+        </div>
+
+    </div>
+
+</div>
+</section>
+<!-- SMART STUDY RECOMMENDATIONS -->
+
+<section class="smart-recommendations">
+
+    <h2>🧠 Smart Study Recommendations</h2>
+
+    <p>Insights generated from your academic activity.</p>
+
+    <div class="recommendation-cards">
+
+        <div class="recommendation-card">
+            <h3>📚 Subject Needing Attention</h3>
+            <h2 id="attentionSubject">--</h2>
+            <p id="attentionReason">Analysing your study activity...</p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>📋 Pending Tasks</h3>
+            <h2 id="pendingRecommendation">0</h2>
+            <p>Tasks that still need completion.</p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>💡 Study Recommendation</h3>
+            <p id="studyRecommendation">
+                Your recommendation will appear here.
+            </p>
+        </div>
+
+    </div>
+
+    <button id="refreshRecommendations">
+        🔄 Refresh Recommendations
+    </button>
+
+</section>
+<!-- STUDY GOALS & STREAKS -->
+<section class="study-goals">
+    <h2>🎯 Study Goals & Streaks</h2>
+    <p>Set daily study targets and track your consistency.</p>
+
+    <div class="goal-input">
+        <label for="dailyGoal">Daily study goal (minutes):</label>
+        <input type="number" id="dailyGoal" min="1" value="60">
+        <button id="saveGoal">Save Goal</button>
+    </div>
+
+    <div class="goal-cards">
+        <div class="goal-card">
+            <h3>⏱️ Today's Study Time</h3>
+            <h2 id="todayStudyTime">0 min</h2>
+        </div>
+
+        <div class="goal-card">
+            <h3>🎯 Daily Target</h3>
+            <h2 id="dailyTarget">60 min</h2>
+        </div>
+
+        <div class="goal-card">
+            <h3>🔥 Current Streak</h3>
+            <h2 id="studyStreak">0 days</h2>
+        </div>
+    </div>
+
+    <div class="goal-progress">
+        <div id="goalProgressBar"></div>
+    </div>
+
+    <p id="goalMessage">Start studying to reach your daily goal!</p>
+</section>  
+<!-- ADVANCED STUDY REPORTS -->
+<section class="advanced-reports">
+    <h2>📊 Advanced Study Reports</h2>
+    <p>Explore your overall academic productivity.</p>
+
+    <div class="report-cards">
+        <div class="report-card">
+            <h3>📚 Total Study Time</h3>
+            <h2 id="totalReportHours">0 hrs</h2>
+        </div>
+
+        <div class="report-card">
+            <h3>📝 Total Sessions</h3>
+            <h2 id="totalReportSessions">0</h2>
+        </div>
+
+        <div class="report-card">
+            <h3>📈 Weekly Study Time</h3>
+            <h2 id="weeklyReportHours">0 hrs</h2>
+        </div>
+    </div>
+
+    <div class="report-summary">
+        <h3>💡 Productivity Summary</h3>
+        <p id="productivitySummary">
+            Your study report will appear here.
+        </p>
+    </div>
+
+    <button id="exportStudyReport">
+        ⬇️ Export Study Report (CSV)
+    </button>
+</section> 
+
+</main>
 
 </div>
 
@@ -132,6 +475,8 @@
 
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
