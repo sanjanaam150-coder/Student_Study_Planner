@@ -105,3 +105,19 @@ The main objective of StudyFlow is to provide students with an organized digital
 ## 👩‍💻 Developer
 
 Developed as a student portfolio project to explore full-stack web development using Python, Flask, HTML, CSS, and JavaScript.
+## 📸 Application Screenshots
+
+### 1. Login Page
+![StudyFlow Login](screenshots/login.png)
+
+### 2. Registration Page
+![StudyFlow Registration](screenshots/register.png)
+
+### 3. Dashboard
+![StudyFlow Dashboard](screenshots/dashboard.png)
+
+### 4. Task Management
+![StudyFlow Task Management](screenshots/tasks.png)
+
+### 5. Study Analytics
+![StudyFlow Analytics](screenshots/analytics.png)
