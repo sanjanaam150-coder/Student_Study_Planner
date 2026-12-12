@@ -5,8 +5,9 @@ from flask import (
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
-from sqlalchemy import inspect, text
 import os
+from sqlalchemy import inspect, text
+
 
 app = Flask(__name__)
 
@@ -407,13 +408,15 @@ def initialize_database():
     db.session.commit()
 
 
-# ==================================
 # RUN APPLICATION
 # ==================================
 
+with app.app_context():
+    initialize_database()
+
 if __name__ == "__main__":
-
-    with app.app_context():
-        initialize_database()
-
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
